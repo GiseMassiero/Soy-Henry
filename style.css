@@ -1,0 +1,276 @@
+
+/* 1. TODO: Implementa un reset básico */
+
+* {
+  /* Remueve márgenes y padding predeterminados */
+  margin: 0;
+  padding: 0;
+  /* Configura box-sizing: border-box */
+  box-sizing: border-box;
+}
+
+/* TODO: Configura el html */
+html {
+  /* font-size debe ser 100% para accesibilidad */
+  font-size: 100%;
+}
+
+/* TODO: Estilos base del body */
+body {
+  /* font-family con fuentes del sistema */
+  font-family:cursive;
+  /* font-size en rem */
+  font-size: 1rem;
+  /* line-height apropiado */
+  line-height: 1.6;
+  /* color de texto */
+  color: var(--color-texto);
+  /* background-color */
+  background-color: var(--color-fondo);
+}
+
+
+:root {
+  /* Color primario base usando HSL */
+  /* Ejemplo: --color-primario: hsl(220, 80%, 50%); */
+  --color-primario: hsl(55, 10%, 24%);
+  
+  /* Variación clara del color primario */
+  /* Usa el mismo Hue pero incrementa Lightness */
+  --color-claro: hsl(76, 26%, 86%);
+  
+  /* Variación oscura del color primario */
+  /* Usa el mismo Hue pero reduce Lightness */
+  --color-oscuro: hsl(51, 7%, 37%);
+  
+  /* Colores de texto y fondo */
+  --color-texto: hsl(68, 20%, 8%);
+  --color-fondo: hsl(77, 57%, 89%);
+  
+  --color-header: hsl(58, 17%, 44%);
+  --color-header-descripcion: hsl(49, 53%, 60%);
+
+  --color-texto-tarjeta: hsl(76, 19%, 27%);
+  --color-fondo-tarjeta: hsl(36, 26%, 56%);
+  
+  /* Espaciado */
+}
+/*
+ * 3. INVESTIGACIÓN: ¿Qué es HSL y por qué usarlo?
+ * 
+ * TODO: Responde estas preguntas en este comentario:
+ * 
+ * 1. ¿Qué significa cada valor en hsl()?
+ *    - H (Hue): matiz
+ *    - S (Saturation): saturacion
+ *    - L (Lightness): luminosidad
+ * 
+ * 2. ¿Por qué HSL puede ser más útil que HEX o RGB?
+ *    Escribe al menos 2 razones:
+ *    - se pueden crear diferentes tonalidades variando el Lightness
+ *    - se pueden crear colores complementarios variando hue. Como HSL funciona por una paleta de colores de rueda de 360 grados, el color opuesto (180 grados) es complementario, facilitando la generación de colores
+ * 
+ * 3. Ejemplo práctico: ¿Cuándo usarías HSL en un proyecto real?
+ *    - cuando quiero crear variaciones de un color y también seleccionar colores complementarios a la paleta de colores existente
+ */
+
+ /* 4. TODO: Estiliza el header usando Flexbox */
+
+.header {
+  /* background-color usando variable */
+  background-color: var(--color-primario);
+  /* padding usando rem */
+  padding: 1rem;
+  /* box-shadow sutil */
+  box-shadow: 0px 0px 16px -4px rgba(0,0,0,0.5);
+  
+  display: flex;
+  justify-content: center;
+}
+
+.header-contenido {
+  /* max-width para limitar ancho */
+  max-width: fit-content;
+  /* margin: 0 auto para centrar */
+  /* margin: 0 auto; SE PUEDE OMITIR POR FLEXBOX EN EL HEADER */
+  /* padding usando rem */
+  padding: 1rem;
+  /* text-align: center */
+  text-align: center;
+}
+
+.titulo-principal {
+  /* font-size usando rem (2.5rem - 3rem) */
+  font-size: 3rem;
+  /* margin-bottom usando rem */
+  margin-bottom: .5rem;
+  /* color usando variable HSL */
+  color: var(--color-header);
+}
+
+.descripcion {
+  /* font-size usando rem */
+  font-size: 1rem;
+  /* color más claro para contraste */
+  /* color: var(--color-claro); */
+
+  color: var(--color-header-descripcion);
+}
+/* 5. TODO: Implementa Grid para la galería */
+
+.contenedor {
+  /* max-width usando rem */
+  max-width: 75rem;
+  /* margin: 0 auto */
+  margin: 0 auto;
+  /* padding usando rem */
+  padding: 1.5rem;
+}
+
+.galeria {
+  /* display: grid */
+  display: grid;
+  /* grid-template-columns: 3 columnas iguales con repeat() */
+  grid-template-columns: repeat(3, 1fr);
+  /* gap entre tarjetas */
+  gap: 1rem;
+}
+
+/* 6. TODO: Estiliza las tarjetas */
+
+.foto-tarjeta {
+  /* background-color */
+  background-color: var(--color-fondo-tarjeta);
+  /* border-radius */
+  border-radius: 1rem;
+  /* box-shadow */
+  box-shadow: 4px 4px 16px -4px rgba(0,0,0,0.1);
+  /* overflow: hidden para esquinas redondeadas de imagen */
+  overflow: hidden;
+  /* transition para hover */
+  transition: 200ms;
+}
+
+.foto-tarjeta img {
+  /* width: 100% */
+  width: 100%;
+  /* height: 250px */
+  height: 250px;
+  /* object-fit: cover */
+  object-fit: cover;
+  /* display: block */
+  display: block;
+}
+
+.foto-info {
+  /* padding usando rem */
+  padding: 1rem;
+}
+
+.foto-titulo {
+  /* font-size usando rem */
+  field-sizing: 1rem;
+  /* margin-bottom */
+  margin-bottom: .25rem;
+  /* color usando variable */
+  color: var(--color-primario);
+}
+
+.foto-descripcion {
+  /* font-size usando rem */
+  font-size: .875rem;
+  /* color más claro */
+  /* color: var(--color-claro); */
+  color: var(--color-texto-tarjeta);
+  /* margin: 0 */
+  margin: 0;
+}
+
+/* TODO: Efecto hover */
+.foto-tarjeta:hover {
+  /* transform: translateY(-4px) */
+  transform: translateY(-4px);
+  /* box-shadow más pronunciada */
+  box-shadow: 4px 4px 16px -4px rgba(0,0,0,0.2);
+}
+
+
+/* 7. TODO: Estiliza el footer */
+
+.footer {
+  /* background-color usando variable oscura */
+  background-color: var(--color-oscuro);
+  /* color claro */
+  color: var(--color-claro);
+  /* text-align: center */
+  text-align: center;
+  /* padding usando rem */
+  padding: 1rem;
+  /* margin-top usando rem */
+  margin-top: 1rem;
+}
+
+
+/* 8. TODO: Tablets - 2 columnas */
+
+@media (max-width: 768px) {
+  .galeria {
+    /* grid-template-columns: 2 columnas */
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .titulo-principal {
+    /* font-size más pequeño */
+    font-size: 2.5rem;
+
+  }
+}
+
+/* TODO: Móviles - 1 columna */
+@media (max-width: 480px) {
+  .galeria {
+    /* grid-template-columns: 1 columna */
+    grid-template-columns: 1fr;
+  }
+  
+  .titulo-principal {
+    /* font-size aún más pequeño */
+    font-size: 2rem;
+  }
+  
+  .contenedor {
+    /* padding reducido */
+    padding: 1rem;
+  }
+}
+
+/* Animacion a la galería al cargar la página */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animacion-fade-in {
+  animation: fadeIn 400ms ease-out forwards;
+}
+.titulo-principal {
+  background: #f3cf74;
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  font-size: 28px;
+  border-radius: 12px;
+  cursor: pointer;
+
+  transition: transform 0.3s ease;
+}
+
+.titulo-principal:hover {
+  transform: scale(1.1);
+}
